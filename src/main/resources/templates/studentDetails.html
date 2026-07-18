@@ -1,0 +1,33 @@
+<html  xmlns:th="http://www.thymeleaf.org">
+
+
+
+<head>
+
+    <title>Student-details</title>
+</head>
+<body>
+
+<h2> Registration Successful :</h2>
+
+<h3> student details:</h3>
+
+<P>Student name is:<span th:text="${student.firstName + student.lastName}"></span> </P>
+<P>Student age is:<span th:text="${student.age}"></span> </P>
+<P>Student email id is:<span th:text="${student.email}"></span> </P>
+<P>Student phone no is :<span th:text="${student.mobileNumber}"></span> </P>
+<P>Student  date-of-birth is:<span th:text="${student.dob}"></span> </P>
+<P>Student gender is :<span th:text="${student.gender}"></span> </P>
+student skills are:
+<ul>
+    <li th:each="skill:${student.skills}" th:text="${skill}"></li>
+</ul>
+
+<p>student Address is :<span th:text="${student.address}"></span></p>
+
+
+
+</body>
+
+
+</html>

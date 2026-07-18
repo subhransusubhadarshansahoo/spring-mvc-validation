@@ -1,0 +1,123 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Student-Registration-form</title>
+    <style>
+        .errors{
+        color:red;
+        }
+    </style>
+</head>
+
+
+<body>
+<h1> Student Registration Form :</h1>
+
+<form th:action="@{/processForm}" method="post" th:object="${student}">
+
+    FirstName: <input type="text" th:field="*{firstName}" placeholder="enter your firstname">
+    <span th:if="${#fields.hasErrors('firstName')}"
+          th:errors="*{firstName}"
+          class="errors"></span>
+    <br><br>
+
+    LastName: <input type="text" th:field="*{lastName}" placeholder="enter your Lastname">
+    <span th:if="${#fields.hasErrors('lastName')}"
+          th:errors="*{lastName}"
+          class="errors"
+    ></span>
+    <br><br>
+
+    Age: <input type="number" th:field="*{age}" placeholder="enter your age">
+    <span th:errors="*{age}" class="errors"></span>
+    <br><br>
+
+    Email: <input type="email" th:field="*{email}" placeholder="abc@gmail.com">
+    <br><br>
+
+    MobileNumber: <input type="text" th:field="*{mobileNumber}" placeholder="enter your number">
+    <span th:errors="*{mobileNumber}" class="errors"></span>
+    <br><br>
+
+    Date-of-birth: <input type="date" th:field="*{dob}">
+    <span th:errors="*{dob}" class="errors"></span>
+    <br><br>
+
+    AdmissionDate: <input type="date" th:field="*{admissionDate}">
+    <span th:errors="*{admissionDate}" class="errors"></span>
+    <br><br>
+
+    CourseFees: <input type="number" step="0.01" th:field="*{courseFees}">
+    <span th:errors="*{courseFees}" class="errors"></span>
+
+    <br><br>
+
+    <label>Gender:</label>
+
+    <input type="radio" th:field="*{gender}" value="Male"> Male
+
+    <input type="radio" th:field="*{gender}" value="Female"> Female
+
+    <input type="radio" th:field="*{gender}" value="Other"> Other
+
+    <span th:errors="*{gender}" class="errors"></span>
+
+    <br><br>
+
+    Choose Your Department:
+    <select th:field="*{department}">
+        <option value="">--Select Department--</option>
+
+        <option th:each="dp:${departments}" th:value="${dp}" th:text="${dp}"></option>
+    </select>
+    <span th:errors="*{department}" class="errors"></span>
+
+    <br><br>
+
+
+    select skills: <input type="checkbox" th:field="*{skills}" th:each="language:${languages}"
+                          th:text="${language}" th:value="${language}">
+    <span th:errors="*{skills}" class="errors"></span>
+
+    <br><br>
+
+
+    Address:<input type="text" th:field="*{address}" placeholder="enter your address">
+
+    <span th:errors="*{address}" class="errors"></span>
+
+
+    <input type="submit">
+
+
+</form>
+
+
+</body>
+
+
+<!--private String firstName;-->
+<!--private String lastName;-->
+<!--private String email;-->
+
+<!--private String  mobileNumber;-->
+
+<!--private Integer age;-->
+
+<!--private LocalDate dob;-->
+
+<!--private LocalDate admissionDate;-->
+
+<!--private  Double courseFees;-->
+
+<!--private String gender;-->
+
+<!--private String department;-->
+
+<!--private List<String> skills;-->
+
+<!--    private  String address;-->
+
+
+</html>
